@@ -23,10 +23,12 @@ svg{display:block;margin:auto;max-width:100%;fill:none;stroke:currentColor}svg t
 .ans{display:inline-block;border:2px solid var(--blue);border-radius:6px;padding:3px 10px;font-weight:700}
 aside hr{border:0;border-top:1px solid var(--line);margin:14px 0}aside .q button{display:inline-block;width:auto;margin:4px 2px;padding:2px 8px}
 @media print{header,.title{display:none}}
-</style><style>select{color:var(--ink);background:var(--card);max-width:100%}small{color:var(--blue)}.topic{background:none;margin:8px 0}.topic>summary{font-size:17px}.topic article:last-child{border:0}</style></head><body>
-<header><b>Maths Exam Paper &amp; Practice Bank</b><a href="index.html">All packs</a></header>
+</style><style>select{color:var(--ink);background:var(--card);max-width:100%}small{color:var(--blue)}.topic{background:none;margin:8px 0}.topic>summary{font-size:17px}.topic article:last-child{border:0}</style><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet"><style>:root{--blue:#c2480a}body{font-family:Figtree,sans-serif}header{background:#102a54;color:#fff;border-bottom:5px solid #ff6b1a}header a{color:#fff;font-weight:600}header b{font-family:"Bricolage Grotesque",sans-serif;font-size:23px}
+h2,h3{font-family:"Bricolage Grotesque",sans-serif}.card{border-radius:16px}button,input,select,.chip{border-radius:10px}
+@media(prefers-color-scheme:dark){:root{--blue:#ff8a4c}.on,.pay{color:#14213d}}</style></head><body>
+<header><b>MathHub</b><a href="index.html">All packs</a></header>
 <div class="wrap">
-<div class="card bar"><button id="kcse">KCSE style</button><button id="kcpe">KCPE style</button>
+<div class="card bar"><button id="kcse">Summit (KCSE)</button><button id="kcpe">Foundation (KCPE)</button>
 <select id="topic" class="chip" aria-label="Topic"></select>
 <input id="search" type="search" placeholder="Search questions..." aria-label="Search questions"></div>
 <main class="card"><h2 id="head"></h2><div id="list"></div>
@@ -48,7 +50,7 @@ const groups={};hit.forEach(x=>(groups[x.t]=groups[x.t]||[]).push(x));
 let names=Object.keys(groups);
 if(level==='kcpe')names.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
 $('list').innerHTML=names.map((name,i)=>`<details class="topic" ${t||f?'open':''}><summary>${i+1}. ${esc(name)} (${groups[name].length})</summary>${groups[name].map((x,j)=>`<article><h3>Question ${j+1}</h3><p>${esc(x.q)}</p><details><summary>Step-by-step working</summary><p>${esc(x.w)}</p></details></article>`).join('')}</details>`).join('')||'<p>No questions match. Try another word or topic.</p>';
-$('head').textContent=level.toUpperCase()+' style'+(full[level]?'':': free samples');
+$('head').textContent=(level==='kcse'?'Summit Pack (KCSE)':'Foundation Pack (KCPE)')+(full[level]?'':': free samples');
 $('count').textContent=hit.length+' questions';$('buy').hidden=!!full[level];$('pay').textContent='Unlock for KSh '+price[level];
 for(const l of ['kcse','kcpe'])$(l).className=l===level?'on':''}
 for(const l of ['kcse','kcpe'])$(l).onclick=()=>{level=l;$('status').textContent='';topics();draw()};

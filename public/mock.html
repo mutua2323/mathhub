@@ -39,6 +39,7 @@ h2,h3{font-family:"Bricolage Grotesque",sans-serif}.card{border-radius:16px}butt
 <aside class="card"><strong>Exam Navigation</strong><a href="#s1">Section I (Q1 - Q16)</a><a href="#s2">Section II (coming soon)</a><hr>
 <strong>Quick Filters:</strong><div class="q sets"></div><hr>
 <button onclick="openAll()">Export PDF</button><button onclick="openAll()">Print Paper</button></aside></div>
+<script src="draw.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -49,7 +50,7 @@ let qs=[
 const answer=w=>{const l=w.split('\n').pop();return l.includes(' = ')?l.split(' = ').pop():l};
 document.querySelectorAll('.sets').forEach(d=>d.innerHTML=[1,2,3,4,5,6].map(n=>`<button ${n===1?'class="on" aria-pressed="true"':'disabled title="Coming soon"'}>Mock ${n}</button>`).join(''));
 function draw(){const t=$('search').value.toLowerCase();
-$('list').innerHTML=qs.filter(x=>x.q.toLowerCase().includes(t)).map(x=>`<article id="q${x.n}"><h3>Question ${x.n} [${x.m} marks]</h3><p>${esc(x.q)}</p>${x.fig||''}<details ${x.n===1?"open":""}><summary>Step-by-Step Working (${x.m} Marks)</summary><p>${esc(x.w)}</p><span class="ans">Answer: ${esc(answer(x.w))}</span></details></article>`).join('')||'<p>No questions match. Try another word.</p>'}
+$('list').innerHTML=qs.filter(x=>x.q.toLowerCase().includes(t)).map(x=>`<article id="q${x.n}"><h3>Question ${x.n} [${x.m} marks]</h3><p>${esc(x.q)}</p>${x.fig||drawing(x)}<details ${x.n===1?"open":""}><summary>Step-by-Step Working (${x.m} Marks)</summary><p>${esc(x.w)}</p><span class="ans">Answer: ${esc(answer(x.w))}</span></details></article>`).join('')||'<p>No questions match. Try another word.</p>'}
 function openAll(){$('search').value='';draw();document.querySelectorAll('details').forEach(d=>d.open=true);print()}
 $('search').oninput=draw;draw();
 </script></body></html>

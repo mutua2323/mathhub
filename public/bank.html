@@ -24,19 +24,21 @@ svg{display:block;margin:auto;max-width:100%;fill:none;stroke:currentColor}svg t
 aside hr{border:0;border-top:1px solid var(--line);margin:14px 0}aside .q button{display:inline-block;width:auto;margin:4px 2px;padding:2px 8px}
 @media print{header,.title{display:none}}
 </style><style>select{color:var(--ink);background:var(--card);max-width:100%}small{color:var(--blue)}.topic{background:none;margin:8px 0}.topic>summary{font-size:17px}.topic article:last-child{border:0}</style></head><body>
-<header><b>Maths Exam Paper &amp; Practice Bank</b><a href="index.html">Mock Paper 1</a></header>
+<header><b>Maths Exam Paper &amp; Practice Bank</b><a href="index.html">All packs</a></header>
 <div class="wrap">
 <div class="card bar"><button id="kcse">KCSE style</button><button id="kcpe">KCPE style</button>
 <select id="topic" class="chip" aria-label="Topic"></select>
 <input id="search" type="search" placeholder="Search questions..." aria-label="Search questions"></div>
 <main class="card"><h2 id="head"></h2><div id="list"></div>
-<div id="buy"><p>Unlock all 1,000 questions with working.</p><input id="phone" inputmode="tel" placeholder="07XXXXXXXX" aria-label="M-Pesa number">
-<button class="pay" id="pay">Unlock for KSh 1</button><p id="status" role="status"></p></div></main>
+<div id="buy"><p>Unlock the full pack with working. It is saved in this browser only, so also export a PDF.</p><input id="phone" inputmode="tel" placeholder="07XXXXXXXX" aria-label="M-Pesa number">
+<button class="pay" id="pay">Unlock</button><p id="status" role="status"></p></div></main>
 <aside class="card"><strong>Your view</strong><p id="count"></p><button onclick="openAll()">Export PDF or print</button></aside></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-let samples={kcse:[],kcpe:[]},full={},level='kcse';
+let samples={kcse:[],kcpe:[]},full={},level=new URLSearchParams(location.search).get('level')==='kcpe'?'kcpe':'kcse';
+const price={kcse:500,kcpe:250};
+for(const l in price){try{const s=localStorage.getItem('pack-'+l);if(s)full[l]=JSON.parse(s)}catch(e){}}
 function topics(){const all=full[level]||samples[level];
 $('topic').innerHTML='<option value="">All topics</option>'+[...new Set(all.map(x=>x.t))].map(t=>`<option>${esc(t)}</option>`).join('')}
 const order='Place value|Rounding off|Addition|Subtraction|Multiplication|Division|Mixed operations|Factors and multiples|Highest common factor|Squares and square roots|Fractions|Decimals|Percentages|Integers|Ratio|Number patterns|Length and circles|Perimeter|Area|Volume and capacity|Mass|Time|Temperature|Speed|Money|Profit|Simple interest|Angles|Pythagoras|Scale drawing|Algebra|Equations|Inequalities|Data and charts|Averages'.split('|');
@@ -47,7 +49,7 @@ let names=Object.keys(groups);
 if(level==='kcpe')names.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
 $('list').innerHTML=names.map((name,i)=>`<details class="topic" ${t||f?'open':''}><summary>${i+1}. ${esc(name)} (${groups[name].length})</summary>${groups[name].map((x,j)=>`<article><h3>Question ${j+1}</h3><p>${esc(x.q)}</p><details><summary>Step-by-step working</summary><p>${esc(x.w)}</p></details></article>`).join('')}</details>`).join('')||'<p>No questions match. Try another word or topic.</p>';
 $('head').textContent=level.toUpperCase()+' style'+(full[level]?'':': free samples');
-$('count').textContent=hit.length+' questions';$('buy').hidden=!!full[level];
+$('count').textContent=hit.length+' questions';$('buy').hidden=!!full[level];$('pay').textContent='Unlock for KSh '+price[level];
 for(const l of ['kcse','kcpe'])$(l).className=l===level?'on':''}
 for(const l of ['kcse','kcpe'])$(l).onclick=()=>{level=l;$('status').textContent='';topics();draw()};
 $('topic').onchange=$('search').oninput=draw;
@@ -61,7 +63,7 @@ say('Enter your M-Pesa PIN on your phone.');
 for(let i=0;i<24;i++){await new Promise(r=>setTimeout(r,5000));
 const d=await api('/api/status',{id});
 if(d.state==='failed')throw Error('Payment was not completed. Try again.');
-if(d.state==='paid'){full[product]=d.questions;topics();draw();say('');$('pay').disabled=false;return}}
+if(d.state==='paid'){full[product]=d.questions;try{localStorage.setItem('pack-'+product,JSON.stringify(d.questions))}catch(e){}topics();draw();say('');$('pay').disabled=false;return}}
 throw Error('No confirmation yet. If money left your account, contact us with the M-Pesa code.')
 }catch(e){say(e.message)}$('pay').disabled=false};
 </script></body></html>

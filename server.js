@@ -4,7 +4,7 @@ const { CONSUMER_KEY, CONSUMER_SECRET, SHORTCODE, TILL, PASSKEY, BASE_URL,
   DARAJA = 'https://sandbox.safaricom.co.ke', PORT = 3000 } = process.env;
 premium.kcse = require('./bank-kcse.json');
 premium.kcpe = require('./bank-kcpe.json');
-const prices = { p1: 1, kcse: 1, kcpe: 1 };
+const prices = { kcse: 500, kcpe: 250 };
 const orders = new Map(), lastPush = new Map(); // in memory: lost on restart
 const app = express();
 app.use(express.json(), express.static('public'));
@@ -22,6 +22,7 @@ function signed() {
   return { BusinessShortCode: SHORTCODE, Timestamp,
     Password: Buffer.from(SHORTCODE + PASSKEY + Timestamp).toString('base64') };
 }
+premium.kcse.push(...premium.p1.map(x => ({ ...x, t: 'Mock Paper 1' })));
 app.post('/api/pay', async (req, res) => {
   try {
     const { product } = req.body;
@@ -32,7 +33,7 @@ app.post('/api/pay', async (req, res) => {
       return res.status(429).json({ error: 'Wait one minute before trying again.' });
     lastPush.set(phone, Date.now());
     const r = await daraja('/mpesa/stkpush/v1/processrequest', { ...signed(),
-      TransactionType: 'CustomerBuyGoodsOnline', Amount: prices[product],
+      TransactionType: process.env.TXTYPE || 'CustomerBuyGoodsOnline', Amount: prices[product],
       PartyA: phone, PartyB: TILL, PhoneNumber: phone,
       CallBackURL: `${BASE_URL}/api/callback`,
       AccountReference: 'MathsHub', TransactionDesc: 'Revision set' });

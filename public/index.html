@@ -1,66 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maths Practice Bank: KCSE-style mock papers</title>
-<style>
-:root{--bg:#f5f7fa;--card:#fff;--ink:#142033;--line:#dde3ec;--blue:#0b6fa8;--tint:#eef6fd}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1623;--card:#172235;--ink:#e8eef8;--line:#2b3a52;--blue:#4bb1ea;--tint:#1b2d45;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
-header{background:var(--card);border-bottom:1px solid var(--line);padding:14px max(14px,calc((100% - 1000px)/2));display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}header b{font-size:19px}
-.wrap{max-width:1000px;margin:20px auto;padding:0 14px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 220px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
-.bar{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;padding:12px}
-input,button,summary{font:inherit;color:var(--ink)}input,button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px}
-article{border-bottom:1px solid var(--line);padding:6px 0 16px}
-details{background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:10px 14px}summary{cursor:pointer;font-weight:600}
-details p{white-space:pre-line}.pay{background:var(--blue);color:#fff;cursor:pointer}
-aside{align-self:start}aside button,aside a{display:block;width:100%;margin-top:8px;color:var(--blue)}
-svg{display:block;margin:auto;max-width:100%;fill:none;stroke:currentColor}svg text{fill:currentColor;stroke:none}
-@media(max-width:720px){.wrap{grid-template-columns:1fr}}
-@media print{.bar,aside,#buy{display:none}.wrap{display:block}}
-.menu{position:relative}.menu>summary{border:1px solid var(--blue);border-radius:6px;padding:7px 12px}
-.menu div{position:absolute;z-index:2;top:44px;left:0;width:260px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-wrap:wrap;gap:6px}
-.menu{background:none;border:0;padding:0}.chip{border:1px solid var(--line);border-radius:6px;padding:7px 12px}
-#search{margin-left:auto}.on{background:var(--blue);color:#fff}:disabled{opacity:.5}
-.title{grid-column:1/-1;justify-self:center;padding:6px 14px}
-.ans{display:inline-block;border:2px solid var(--blue);border-radius:6px;padding:3px 10px;font-weight:700}
-aside hr{border:0;border-top:1px solid var(--line);margin:14px 0}aside .q button{display:inline-block;width:auto;margin:4px 2px;padding:2px 8px}
-@media print{header,.title{display:none}}
-</style></head><body>
-<header><b>Maths Exam Paper &amp; Practice Bank</b><a href="bank.html">Topic question bank (2,000 questions)</a></header>
-<div class="wrap">
-<div class="card bar"><details class="menu"><summary>Set: Mock 1</summary><div class="sets"></div></details>
-<span class="chip">Subject: Mathematics</span><span class="chip">Exam: Paper 1</span>
-<input id="search" type="search" placeholder="Search topics, questions..." aria-label="Search questions"></div>
-<div class="card title">Mock Set 1 • Mathematics Paper 1 • Section I • 50 Marks</div>
-<main class="card"><p>Original KCSE-style practice. Not a KNEC paper.</p>
-<h2 id="s1">SECTION I (50 Marks)</h2><div id="list"></div>
-<div id="buy"><p>Unlock questions 3 to 16 with full working.</p>
-<input id="phone" inputmode="tel" placeholder="07XXXXXXXX" aria-label="M-Pesa number">
-<button class="pay" id="pay">Unlock for KSh 1</button><p id="status" role="status"></p></div><h2 id="s2">SECTION II</h2><p>Questions 17 to 24 are coming soon.</p></main>
-<aside class="card"><strong>Exam Navigation</strong><a href="#s1">Section I (Q1 - Q16)</a><a href="#s2">Section II (coming soon)</a><hr>
-<strong>Quick Filters:</strong><div class="q sets"></div><hr>
-<button onclick="openAll()">Export PDF</button><button onclick="openAll()">Print Paper</button></aside></div>
-<script>
-const $=id=>document.getElementById(id);
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const fig='<svg width="220" height="120" viewBox="0 0 220 120" role="img" aria-label="Right-angled triangle ABC with BD perpendicular to AC"><path d="M40 10V90H190ZM40 90L77 30M40 80h10v10"/><text x="28" y="14">A</text><text x="28" y="104">B</text><text x="194" y="104">C</text><text x="82" y="28">D</text><text x="2" y="54">8 cm</text><text x="95" y="108">15 cm</text></svg>';
-let qs=[
-{n:1,m:4,q:'A cylindrical tank of radius 1.4 m and height 3 m is full of water. A school uses 2,200 litres a day. How many days will the water last? (π = 22/7)',w:'Volume = 22/7 × 1.4² × 3 = 18.48 m³\n= 18,480 litres\nDays = 18,480 ÷ 2,200 = 8.4 days'},
-{n:2,m:3,q:'Triangle ABC has AB = 8 cm, BC = 15 cm and angle ABC = 90°. D lies on AC with BD perpendicular to AC. Find BD to 2 decimal places.',fig,w:'AC = √(8² + 15²) = 17 cm\nArea: ½ × 17 × BD = ½ × 8 × 15\nBD = 120 ÷ 17 = 7.06 cm'}];
-const answer=w=>{const l=w.split('\n').pop();return l.includes(' = ')?l.split(' = ').pop():l};
-document.querySelectorAll('.sets').forEach(d=>d.innerHTML=[1,2,3,4,5,6].map(n=>`<button ${n===1?'class="on" aria-pressed="true"':'disabled title="Coming soon"'}>Mock ${n}</button>`).join(''));
-function draw(){const t=$('search').value.toLowerCase();
-$('list').innerHTML=qs.filter(x=>x.q.toLowerCase().includes(t)).map(x=>`<article id="q${x.n}"><h3>Question ${x.n} [${x.m} marks]</h3><p>${esc(x.q)}</p>${x.fig||''}<details ${x.n===1?"open":""}><summary>Step-by-Step Working (${x.m} Marks)</summary><p>${esc(x.w)}</p><span class="ans">Answer: ${esc(answer(x.w))}</span></details></article>`).join('')||'<p>No questions match. Try another word.</p>'}
-function openAll(){$('search').value='';draw();document.querySelectorAll('details').forEach(d=>d.open=true);print()}
-$('search').oninput=draw;draw();
-async function api(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
-$('pay').onclick=async()=>{const say=t=>$('status').textContent=t;$('pay').disabled=true;
-try{say('Sending the M-Pesa prompt…');
-const {id}=await api('/api/pay',{phone:$('phone').value,product:'p1'});
-say('Enter your M-Pesa PIN on your phone.');
-for(let i=0;i<24;i++){await new Promise(r=>setTimeout(r,5000));
-const d=await api('/api/status',{id});
-if(d.state==='failed')throw Error('Payment was not completed. Try again.');
-if(d.state==='paid'){qs=qs.concat(d.questions);draw();$('buy').textContent='Unlocked. Export your PDF before leaving this page.';return}}
-throw Error('No confirmation yet. If money left your account, contact us with the M-Pesa code.')
-}catch(e){say(e.message)}$('pay').disabled=false};
-</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MathHub: Maths revision packs</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#fff;color:#16233f;font:15px/1.6 Montserrat,sans-serif}
+header,main{max-width:1200px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid #e2e6ee}
+header b{font-size:22px;color:#153564}header b span{color:#e84e0f}nav a{color:#153564;text-decoration:none;margin-left:20px;font-weight:600}
+main{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+article{border:1px solid #e2e6ee;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.top{height:150px;box-sizing:border-box;display:flex;align-items:flex-end;padding:20px;color:#ffab87;font-weight:700;letter-spacing:1px;background:#153564 repeating-radial-gradient(circle at 85% 36%,transparent 0 35px,#a64a35 36px 37px,transparent 38px 39px)}
+.body{padding:20px;flex:1;display:flex;flex-direction:column}h2{font-size:18px;margin:0}
+.foot{margin-top:auto;border-top:1px solid #e2e6ee;padding-top:16px;display:flex;justify-content:space-between;align-items:center}.foot b{font-size:19px;color:#153564}
+.btn{background:#153564;color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:700}</style></head><body>
+<header><b>Math<span>Hub</span></b><nav><a href="bank.html?level=kcse">Form Four</a><a href="bank.html?level=kcpe">Primary</a></nav></header>
+<main><article><div class="top">FORM FOUR</div><div class="body"><h2>KCSE Maths Pack</h2><p>KCSE-style topic questions with working, plus Mock Paper 1.</p><p>67 topics · 1,000 questions</p><div class="foot"><b>KES 500</b><a class="btn" href="bank.html?level=kcse">View pack</a></div></div></article><article><div class="top">PRIMARY</div><div class="body"><h2>KCPE Maths Pack</h2><p>KCPE-style primary questions with working under each.</p><p>35 topics · 1,000 questions</p><div class="foot"><b>KES 250</b><a class="btn" href="bank.html?level=kcpe">View pack</a></div></div></article><article><div class="top">TRY IT</div><div class="body"><h2>Mock Paper 1 Preview</h2><p>Two exam-style questions with full working, free to read.</p><p>Form Four</p><div class="foot"><b>Free</b><a class="btn" href="mock.html">Open preview</a></div></div></article></main></body></html>
